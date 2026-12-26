@@ -14,6 +14,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
+
+	_ "time/tzdata"
+
+	_ "golang.org/x/crypto/x509roots/fallback"
 )
 
 func main() {
@@ -53,7 +57,7 @@ func main() {
 	v1.GET("", notesHandler.ListNotesHandler())
 
 	srv := http.Server{
-		Addr:         ":9090",
+		Addr:         "localhost:9090",
 		Handler:      r,
 		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 20 * time.Second,
