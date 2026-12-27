@@ -57,7 +57,7 @@ func main() {
 	v1.GET("", notesHandler.ListNotesHandler())
 
 	srv := http.Server{
-		Addr:         "localhost:9090",
+		Addr:         ":9090",
 		Handler:      r,
 		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 20 * time.Second,
