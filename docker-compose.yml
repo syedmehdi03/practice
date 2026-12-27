@@ -1,6 +1,11 @@
+volumes:
+  pgdata:
+
 services:
   db:
-    image: postgres:latest
+    image: postgres:19
+    volumes:
+      - pgdata:/var/lib/postgresql
     environment:
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PASSWORD=${DB_PASSWORD}
