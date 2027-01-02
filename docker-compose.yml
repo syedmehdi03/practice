@@ -22,7 +22,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     environment:
       - DB_HOST=${DB_HOST}
       - DB_PORT=${DB_PORT}
